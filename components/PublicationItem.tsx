@@ -14,7 +14,7 @@ const PublicationItem = ({ publication, index }: Props): JSX.Element => {
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
             {publication.title}
           </h3>
-          <p className="text-gray-700 dark:text-gray-300">
+          <p className="text-sm text-gray-700 dark:text-gray-300">
             {publication.author}
           </p>
           <p className="text-sm text-gray-600 dark:text-gray-400 italic">
