@@ -3,7 +3,7 @@ import ExtLink from "./ExtLink";
 // A hobby with a link renders as an external link; otherwise plain text.
 const hobbies: {name: string; link?: string}[] = [
   {name: "Basketball"},
-  {name: "Photography", link: "https://www.instagram.com/bluredreality24/"},
+  {name: "Photography", link: "https://www.instagram.com/blurredreality22/"},
   {name: "Figure Skating"},
 ];
 
