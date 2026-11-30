@@ -32,3 +32,9 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Claude Code local settings
+.claude/
