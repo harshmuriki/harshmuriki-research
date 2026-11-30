@@ -5,12 +5,6 @@
     "link": ""
   },
   {
-    "title": "Evaluating Long-Horizon Robot Planning under Uncertainty",
-    "info": "LEAP Workshop @ CoRL 2026. A benchmark of seven long-horizon household tasks in Habitat that vary the robot's initial memory and the environment, evaluating ReAct, VLM-TAMP, and Tru-POMDP across 1,350 episodes.",
-    "link": "https://harshmuriki.github.io/leap-planning-uncertainty/",
-    "image": "/images/leap_planning.gif"
-  },
-  {
     "title": "Semantic Proactive Assistance for Households",
     "info": "3-D Spatio-Temporal mapping with Hello-Robot-Stretch to understand and track dynamic indoor environments.",
     "link": "https://github.com/NhiNguyencmt8/StretchMapping",
