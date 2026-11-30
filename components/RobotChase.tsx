@@ -9,6 +9,9 @@
 // and a natural ease-in/ease-out. The egg-bot's lean, head and arms are driven
 // from her velocity and acceleration each frame. Small idle loops (tread roll,
 // hover bob, leaf sway) live in styles/robot-chase.css.
+//
+// The boot can be thrown: on release it keeps the drag velocity, slows with
+// friction and bounces off the screen edges. The trash-bot's pupils track it.
 
 import {useEffect, useRef, useState} from 'react';
 
@@ -55,8 +58,8 @@ const TrashBot = (): JSX.Element => (
 				<g className="rc-eyes">
 					<rect x="22" y="5" width="8" height="7" rx="3"/>
 					<rect x="31" y="5" width="8" height="7" rx="3"/>
-					<circle cx="27.5" cy="8.5" r="1.2" fill="currentColor"/>
-					<circle cx="36.5" cy="8.5" r="1.2" fill="currentColor"/>
+					<circle className="rc-pupil" cx="26" cy="8.5" r="1.2" fill="currentColor"/>
+					<circle className="rc-pupil" cx="35" cy="8.5" r="1.2" fill="currentColor"/>
 				</g>
 			</g>
 		</g>
@@ -135,6 +138,20 @@ const bubbleText: Record<Exclude<Bubble, undefined>, string> = {
 	phew: 'Phew!',
 };
 
+// Throwing: friction decay rate (1/s), edge bounce restitution, speed cap
+// (px/s), and how stale the last pointer move can be before a release counts
+// as "let go while holding still" rather than a throw.
+const THROW_FRICTION = 3.5;
+const THROW_BOUNCE = 0.55;
+const THROW_MAX = 2400;
+const THROW_STALE_MS = 80;
+
+// Pupils: how far (in svg units) they can shift inside the eye, and where the
+// eyes sit relative to the trash-bot's centre (before the facing flip).
+const PUPIL_RANGE = 1.8;
+const EYE_DX = 7;
+const EYE_DY = -15.5;
+
 const HINT_KEY = 'rc-hint-dismissed';
 const HIDDEN_KEY = 'rc-hidden';
 
@@ -159,6 +176,7 @@ const ChaseScene = (): JSX.Element => {
 		const armBack = eggEl.querySelector<SVGPathElement>('.rc-egg-arm-back');
 		const armFront = eggEl.querySelector<SVGPathElement>('.rc-egg-arm-front');
 		const speedLines = eggEl.querySelector<SVGPathElement>('.rc-speed');
+		const pupils = Array.from(trashEl.querySelectorAll<SVGCircleElement>('.rc-pupil'));
 
 		const show = (b: Bubble): void => {
 			bubbleRef.current = b;
@@ -177,22 +195,49 @@ const ChaseScene = (): JSX.Element => {
 		// Start: boot near the bottom right, robots rolling in from the left.
 		const vw = (): number => window.innerWidth;
 		const vh = (): number => window.innerHeight;
-		const shoe = {x: Math.min(vw() * 0.8, vw() - 110), y: vh() - 70};
+		const shoe = {x: Math.min(vw() * 0.8, vw() - 110), y: vh() - 70, vx: 0, vy: 0};
 		const trash: Bot = {x: -60, y: vh() - 60, vx: 0, vy: 0, facing: 1};
 		const egg: Bot = {x: -150, y: vh() - 100, vx: 0, vy: 0, facing: 1};
 		let lean = 8;
 		let headTilt = 0;
+		let pupilX = 0;
+		let pupilY = 0;
 
 		let dragging = false;
 		let grabDx = 0;
 		let grabDy = 0;
 		let caught = false;
 		let phewTimer: number | undefined;
+		// Last pointer sample, for estimating throw velocity.
+		let lastMoveX = 0;
+		let lastMoveY = 0;
+		let lastMoveT = 0;
+
+		const bounds = (): {x0: number; x1: number; y0: number; y1: number} => ({
+			x0: 20, x1: vw() - 20, y0: 30, y1: vh() - 24,
+		});
 
 		const clampShoe = (): void => {
-			shoe.x = clamp(shoe.x, 20, vw() - 20);
-			shoe.y = clamp(shoe.y, 30, vh() - 24);
+			const b = bounds();
+			shoe.x = clamp(shoe.x, b.x0, b.x1);
+			shoe.y = clamp(shoe.y, b.y0, b.y1);
 		};
+
+		const maybePhew = (): void => {
+			// A quick "phew" if it got away from the trash-bot.
+			if (Math.hypot(trash.x - shoe.x, trash.y - shoe.y) > 140) {
+				show('phew');
+				window.clearTimeout(phewTimer);
+				phewTimer = window.setTimeout(() => {
+					if (bubbleRef.current === 'phew') {
+						show(undefined);
+					}
+				}, 1400);
+			}
+		};
+
+		// True while a thrown boot is still flying; the phew waits until it lands.
+		let flying = false;
 
 		const onDown = (e: PointerEvent): void => {
 			e.preventDefault();
@@ -200,6 +245,12 @@ const ChaseScene = (): JSX.Element => {
 			caught = false;
 			grabDx = e.clientX - shoe.x;
 			grabDy = e.clientY - shoe.y;
+			shoe.vx = 0;
+			shoe.vy = 0;
+			flying = false;
+			lastMoveX = e.clientX;
+			lastMoveY = e.clientY;
+			lastMoveT = e.timeStamp;
 			shoeEl.setPointerCapture(e.pointerId);
 			shoeEl.classList.add('is-dragging');
 			window.clearTimeout(phewTimer);
@@ -213,6 +264,19 @@ const ChaseScene = (): JSX.Element => {
 			if (!dragging) {
 				return;
 			}
+
+			// Velocity estimate: blend each new sample into a running average so
+			// one jittery event doesn't decide the throw.
+			const dtMs = e.timeStamp - lastMoveT;
+			if (dtMs > 0) {
+				const k = Math.min(1, dtMs / 40);
+				shoe.vx += ((e.clientX - lastMoveX) / dtMs * 1000 - shoe.vx) * k;
+				shoe.vy += ((e.clientY - lastMoveY) / dtMs * 1000 - shoe.vy) * k;
+			}
+
+			lastMoveX = e.clientX;
+			lastMoveY = e.clientY;
+			lastMoveT = e.timeStamp;
 
 			shoe.x = e.clientX - grabDx;
 			shoe.y = e.clientY - grabDy;
@@ -230,14 +294,23 @@ const ChaseScene = (): JSX.Element => {
 				shoeEl.releasePointerCapture(e.pointerId);
 			}
 
-			// A quick "phew" if it got away from the trash-bot.
-			if (Math.hypot(trash.x - shoe.x, trash.y - shoe.y) > 140) {
-				show('phew');
-				phewTimer = window.setTimeout(() => {
-					if (bubbleRef.current === 'phew') {
-						show(undefined);
-					}
-				}, 1400);
+			// Held still before letting go: just drop it. Otherwise, throw.
+			if (e.timeStamp - lastMoveT > THROW_STALE_MS) {
+				shoe.vx = 0;
+				shoe.vy = 0;
+			}
+
+			const speed = Math.hypot(shoe.vx, shoe.vy);
+			if (speed > THROW_MAX) {
+				shoe.vx *= THROW_MAX / speed;
+				shoe.vy *= THROW_MAX / speed;
+			}
+
+			flying = speed > 40;
+			if (!flying) {
+				shoe.vx = 0;
+				shoe.vy = 0;
+				maybePhew();
 			}
 		};
 
@@ -254,6 +327,32 @@ const ChaseScene = (): JSX.Element => {
 			last = now;
 			const t = now / 1000;
 
+			// Thrown boot: coast with friction, bounce off the edges, then land.
+			if (flying && !dragging) {
+				shoe.x += shoe.vx * dt;
+				shoe.y += shoe.vy * dt;
+				const b = bounds();
+				if (shoe.x < b.x0 || shoe.x > b.x1) {
+					shoe.x = clamp(shoe.x, b.x0, b.x1);
+					shoe.vx *= -THROW_BOUNCE;
+				}
+
+				if (shoe.y < b.y0 || shoe.y > b.y1) {
+					shoe.y = clamp(shoe.y, b.y0, b.y1);
+					shoe.vy *= -THROW_BOUNCE;
+				}
+
+				const decay = Math.exp(-THROW_FRICTION * dt);
+				shoe.vx *= decay;
+				shoe.vy *= decay;
+				if (Math.hypot(shoe.vx, shoe.vy) < 20) {
+					shoe.vx = 0;
+					shoe.vy = 0;
+					flying = false;
+					maybePhew();
+				}
+			}
+
 			// Trash-bot goes for the boot; it is steady and a bit slower.
 			const r1 = steer(trash, shoe.x, shoe.y + 6, 50, 230, 520, 2.4, dt);
 			// Egg-bot follows the trash-bot, hovering above and behind it with
@@ -267,7 +366,7 @@ const ChaseScene = (): JSX.Element => {
 
 			// Caught up with the boot and nobody's helping? Ask again.
 			const trashSpeed = Math.hypot(trash.vx, trash.vy);
-			if (!dragging && !caught && r1.dist < 62 && trashSpeed < 40) {
+			if (!dragging && !flying && !caught && r1.dist < 62 && trashSpeed < 40) {
 				caught = true;
 				if (bubbleRef.current !== 'hint') {
 					show('eek');
@@ -278,6 +377,21 @@ const ChaseScene = (): JSX.Element => {
 			trashEl.style.transform = `translate(${trash.x - 24}px, ${trash.y - 24}px)`;
 			trashFlip.style.transform = `scaleX(${trash.facing})`;
 			trashEl.classList.toggle('is-moving', trashSpeed > 12);
+
+			// Pupils look at the boot. The body is mirrored by `facing`, so the
+			// horizontal offset is flipped into the svg's local frame.
+			const lookX = shoe.x - (trash.x + EYE_DX * trash.facing);
+			const lookY = shoe.y - (trash.y + EYE_DY);
+			const lookD = Math.hypot(lookX, lookY) || 1;
+			const reach = PUPIL_RANGE * Math.min(1, lookD / 60);
+			const targetPx = lookX / lookD * reach * trash.facing;
+			const targetPy = lookY / lookD * reach * 0.6;
+			const pk = 1 - Math.exp(-12 * dt);
+			pupilX += (targetPx - pupilX) * pk;
+			pupilY += (targetPy - pupilY) * pk;
+			for (const pupil of pupils) {
+				pupil.style.transform = `translate(${pupilX.toFixed(2)}px, ${pupilY.toFixed(2)}px)`;
+			}
 
 			// Egg-bot: lean into speed, head lags acceleration, arms trail.
 			const eggSpeed = Math.hypot(egg.vx, egg.vy);

@@ -51,17 +51,21 @@
 	cursor: grabbing;
 }
 
+/* Hover/drag feedback uses the standalone `scale` and `rotate` properties:
+   this svg also runs the rc-tumble animation on `transform`, which would
+   override a static transform here. The separate properties compose with it. */
 .rc-shoe svg {
 	opacity: 0.85;
-	transition: transform 0.15s ease;
+	transition: scale 0.15s ease, rotate 0.15s ease;
 }
 
 .rc-shoe:hover svg {
-	transform: scale(1.12);
+	scale: 1.12;
 }
 
 .rc-shoe.is-dragging svg {
-	transform: scale(1.2) rotate(-6deg);
+	scale: 1.2;
+	rotate: -6deg;
 }
 
 .rc-bubble {
