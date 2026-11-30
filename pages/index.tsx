@@ -2,8 +2,8 @@ import {NextPage} from 'next';
 
 import About from '../components/About';
 import PublicationList from '../components/PublicationList';
-import Teaching from '../components/Teaching';
 import Education from '../components/Education';
+import Hobbies from '../components/Hobbies';
 import ResearchProjects from '../components/ResearchProjects';
 import CourseProjects from '../components/CourseProjects';
 import RobotChase from '../components/RobotChase';
@@ -17,8 +17,8 @@ const Index: NextPage<unknown> = () => (
         <PublicationList/>
         <ResearchProjects/>
         <CourseProjects/>
-        <Teaching/>
         <Education/>
+        <Hobbies/>
         {/* Set "robotChase": false in personalInfo.json to turn the easter egg off site-wide */}
         {personalInfo.robotChase && <RobotChase/>}
     </>

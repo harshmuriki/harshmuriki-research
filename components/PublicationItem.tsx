@@ -11,7 +11,7 @@ const PublicationItem = ({ publication, index }: Props): JSX.Element => {
       <div className="flex justify-between items-start gap-6">
         {/* Left side - Publication details */}
         <div className="flex-1 space-y-2">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+          <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
             {publication.title}
           </h3>
           <p className="text-sm text-gray-700 dark:text-gray-300">

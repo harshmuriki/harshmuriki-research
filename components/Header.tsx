@@ -33,7 +33,6 @@ const Header = ({
         <nav className="flex items-center justify-between pr-4">
           <NavLink title="About" href="/#about" />
           <NavLink title="Publications" href="/#publications" />
-          <NavLink title="Teaching" href="/#teaching" />
           <NavLink title="Projects" href="/#ResearchProjects" />
           {/* <NavLink
             title="Portfolio"
