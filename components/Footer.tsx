@@ -2,6 +2,11 @@ import personalInfo from './data/personalInfo.json';
 import SupportingBox from './SupportingBox';
 
 
+const lastUpdatedRaw = process.env.NEXT_PUBLIC_LAST_UPDATED;
+const lastUpdated = lastUpdatedRaw
+    ? new Date(lastUpdatedRaw).toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'})
+    : null;
+
 const Footer = (): JSX.Element => {
     const iconStyle = "hover:bg-gray-300 dark:hover:bg-gray-600 p-1 rounded-md";
 
@@ -16,6 +21,12 @@ const Footer = (): JSX.Element => {
                 Built with <i>Next.js, TailwindCSS</i> and <a href = {personalInfo.love}>💛</a>
                 . {' '}
             </p>
+
+            {lastUpdated && (
+                <p className="text-center text-xs opacity-30 dark:opacity-40 pb-6">
+                    Last updated {lastUpdated}
+                </p>
+            )}
         </footer>
     );
 };
