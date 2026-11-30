@@ -5,7 +5,7 @@ import Link from "next/link";
 const PublicationList = (): JSX.Element => {
   return (
     <section className="grid w-full" id="publications">
-      <h2 className="text-xl font-bold mt-12 mb-4">Publications</h2>
+      <h2 className="text-xl font-bold mt-12 mb-4 text-terracotta dark:text-terracotta-light">Publications</h2>
       <div>
         {[...data]
           // Lower id = newer, matching the full Publications page

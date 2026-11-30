@@ -14,6 +14,11 @@ module.exports = {
 				charcoal: '#1C1B19',
 				ink: '#1F1D1A',
 				bone: '#EDE9E2',
+				// Text accents. DEFAULT is for the light paper background, `light`
+				// for dark mode; both pass WCAG AA (4.5:1) on their background.
+				terracotta: {DEFAULT: '#A84A28', light: '#E08A63'}, // headings, links
+				sage: {DEFAULT: '#4E7252', light: '#9DC09F'},       // my name in author lists
+				ochre: {DEFAULT: '#8A6418', light: '#D9B25E'},      // venues, small details
 			},
 		},
 	},

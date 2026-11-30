@@ -8,7 +8,7 @@ const ResearchProjects = (): JSX.Element => {
 
   return (
     <section className="grid" id="ResearchProjects">
-      <h2 className="text-xl font-bold mt-12 mb-4">Research Projects</h2>
+      <h2 className="text-xl font-bold mt-12 mb-4 text-terracotta dark:text-terracotta-light">Research Projects</h2>
       <div className="space-y-8">
         {displayedProjects.map((project) => (
           <div

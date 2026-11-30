@@ -1,5 +1,23 @@
 import ExtLink from "./ExtLink";
 
+// My name as it appears in author lists (some papers use a middle initial).
+const MY_NAME = /(Harsh (?:S\. )?Muriki)/;
+
+// Splits an author string so my name can be styled; other names stay plain.
+const Authors = ({ text }: { text: string }): JSX.Element => (
+  <>
+    {text.split(MY_NAME).map((part, i) =>
+      MY_NAME.test(part) ? (
+        <strong key={i} className="font-bold text-sage dark:text-sage-light">
+          {part}
+        </strong>
+      ) : (
+        part
+      )
+    )}
+  </>
+);
+
 interface Props {
   publication: any;
   index: number;
@@ -15,9 +33,9 @@ const PublicationItem = ({ publication, index }: Props): JSX.Element => {
             {publication.title}
           </h3>
           <p className="text-sm text-gray-700 dark:text-gray-300">
-            {publication.author}
+            <Authors text={publication.author} />
           </p>
-          <p className="text-sm text-gray-600 dark:text-gray-400 italic">
+          <p className="text-sm text-ochre dark:text-ochre-light italic">
             {publication.conference}
           </p>
         </div>
@@ -38,7 +56,8 @@ const PublicationItem = ({ publication, index }: Props): JSX.Element => {
                 <ExtLink
                   href={linkItem.url}
                   key={idx}
-                  className="text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-300 inline-flex items-center gap-1 text-sm"
+                  plain
+                  className="inline-flex items-center gap-1 text-sm"
                 >
                   {linkItem.name === "pdf" ? (
                     <>

@@ -28,9 +28,8 @@ const Education = (): JSX.Element => {
   // 2. Render
   return (
     <section className="grid" id="education">
-      <h2 className="text-xl font-bold mt-12 mb-4">Education</h2>
+      <h2 className="text-xl font-bold mt-12 mb-4 text-terracotta dark:text-terracotta-light">Education</h2>
       <div className="text-base text-gray-700 dark:text-gray-400">
-        🐸 &nbsp;is at &nbsp;
         {groupedEducation.map((edu, idx) => (
           <span key={idx}>
             <ExtLink href={edu.link}>{edu.name}</ExtLink>
