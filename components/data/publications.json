@@ -1,5 +1,17 @@
 [
   {
+    "id": 0,
+    "author": "Yuchen Zheng, Nima Jadali, Ankit Mehta, Rena Nakashima, Sumukha Suresh Srivatsa, Nadira Mahamane, Harsh Muriki, Hannah Spigarelli, and Sonia Chernova",
+    "title": "Astra Beyond Tabletop: Into the Home",
+    "conference": "Georgia Institute of Technology, 2026 — Best Demo Award",
+    "links": [
+      {
+        "name": "Project Page",
+        "url": "https://www.gt-rail.com/blog/astra-beyond-tabletop/"
+      }
+    ]
+  },
+  {
     "id": 1,
     "author": "Harsh Muriki, Gayathri Aravindan, Yuchen Zheng, and Sonia Chernova",
     "title": "Evaluating Long-Horizon Robot Planning under Uncertainty",
