@@ -1,9 +1,9 @@
 [
   {
-    "id": 0,
+    "id": 1,
     "author": "Yuchen Zheng, Nima Jadali, Ankit Mehta, Rena Nakashima, Sumukha Suresh Srivatsa, Nadira Mahamane, Harsh Muriki, Hannah Spigarelli, and Sonia Chernova",
     "title": "Astra Beyond Tabletop: Into the Home",
-    "conference": "Georgia Institute of Technology, 2026 — Best Demo Award",
+    "conference": "Workshop on Agentic Robotics, 2026 — Best Demo Award",
     "links": [
       {
         "name": "Project Page",
@@ -12,7 +12,7 @@
     ]
   },
   {
-    "id": 1,
+    "id": 0,
     "author": "Harsh Muriki, Gayathri Aravindan, Yuchen Zheng, and Sonia Chernova",
     "title": "Evaluating Long-Horizon Robot Planning under Uncertainty",
     "conference": "4th Workshop on Learning Effective Abstractions for Planning (LEAP), CoRL 2026 in Austin, USA",
@@ -36,7 +36,7 @@
     ]
   },
   {
-    "id": 2,
+    "id": 3,
     "author": "Abigail R. Cohen, Yuming Sun, Zhihao Qin, Harsh S. Muriki, Zihao Xiao, Yeonju Lee, Matthew Housley, Andrew F. Sharkey, Rhuanito Soranz Ferrarezi, Jing Li, Lu Gan, and Yongsheng Chen",
     "title": "Modular, On-Site Solutions with Lightweight Anomaly Detection for Sustainable Nutrient Management in Agriculture",
     "conference": "ACS ES&T Engineering, vol. 6, no. 3, pp. 1089–1105, 2026",
@@ -52,7 +52,7 @@
     ]
   },
   {
-    "id": 3,
+    "id": 2,
     "author": "Maithili Patel, Kartik Ramachandruni, Harsh Muriki, Nhi Nguyen, Abvishaq Balasubramanian, and Sonia Chernova",
     "title": "Exploring User Perceptions of Proactive Robot Assistance In-The-Wild",
     "conference": "2027 IEEE International Conference on Robotics and Automation (ICRA) (Under Review)",

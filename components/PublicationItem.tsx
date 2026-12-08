@@ -25,8 +25,8 @@ interface Props {
 
 const PublicationItem = ({ publication, index }: Props): JSX.Element => {
   return (
-    <div className="mt-6 mb-8 p-4 rounded-md hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors duration-200">
-      <div className="flex justify-between items-start gap-6">
+    <div className="my-3 px-4 py-2 rounded-md hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors duration-200">
+      <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-start sm:gap-6">
         {/* Left side - Publication details */}
         <div className="flex-1 space-y-2">
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
@@ -42,7 +42,7 @@ const PublicationItem = ({ publication, index }: Props): JSX.Element => {
 
         {/* Right side - Links */}
         {publication.links && publication.links.length > 0 && (
-          <div className="flex flex-col items-end gap-2 min-w-[120px]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:min-w-[120px] sm:flex-col sm:items-end sm:gap-2">
             {publication.links.map((linkItem: any, idx: any) =>
               typeof linkItem.name === "string" &&
               linkItem.name.toLowerCase() === "status" ? (

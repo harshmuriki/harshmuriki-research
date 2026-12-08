@@ -4,10 +4,10 @@ import Link from "next/link";
 const Publications = (): JSX.Element => {
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-8 text-gray-900 dark:text-white">
+      <h1 className="text-3xl font-bold mb-6 text-gray-900 dark:text-white">
         Publications
       </h1>
-      <div className="space-y-8">
+      <div className="space-y-3">
         {[...data]
           .sort(
             (a: { id?: number }, b: { id?: number }) =>
@@ -21,9 +21,9 @@ const Publications = (): JSX.Element => {
             return (
               <div
                 key={publication.title}
-                className="p-4 rounded-md hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors duration-200"
+                className="px-4 py-2 rounded-md hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors duration-200"
               >
-                <div className="flex justify-between items-start gap-6">
+                <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-start sm:gap-6">
                   <div className="flex-1 space-y-2">
                     <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
                       {publication.title}
@@ -36,7 +36,7 @@ const Publications = (): JSX.Element => {
                     </p>
                   </div>
 
-                  <div className="flex flex-col items-end gap-2 min-w-[160px]">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:min-w-[160px] sm:flex-col sm:items-end sm:gap-2">
                     {links.map((linkItem: any, idx: number) =>
                       typeof linkItem.name === "string" &&
                       linkItem.name.toLowerCase() === "status" ? (
