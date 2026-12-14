@@ -25,7 +25,7 @@ interface Props {
 
 const PublicationItem = ({ publication, index }: Props): JSX.Element => {
   return (
-    <div className="my-3 px-4 py-2 rounded-md hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors duration-200">
+    <div className="px-4 py-4 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors duration-200">
       <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-start sm:gap-6">
         {/* Left side - Publication details */}
         <div className="flex-1 space-y-2">

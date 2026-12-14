@@ -45,7 +45,7 @@ const App = ({Component, pageProps}: Readonly<AppProps>): JSX.Element => {
 				<meta property="og:type" content="website"/>
 			</Head>
 			<Layout>
-				<main className="flex flex-col m-auto leading max-w-4xl items-start p-5">
+				<main className="flex flex-col m-auto leading max-w-site w-full items-start px-5 md:px-10 py-5">
 					<Component {...pageProps}/>
 				</main>
 			</Layout>

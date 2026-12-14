@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const CourseProjects = (): JSX.Element => {
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
+    <div className="w-full py-8">
       <h1 className="text-3xl font-bold mb-8 text-gray-900 dark:text-white">
         Course Projects
       </h1>

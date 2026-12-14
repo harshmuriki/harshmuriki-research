@@ -1,68 +1,27 @@
 import data from "../components/data/publications.json";
 import Link from "next/link";
+import PublicationItem from "../components/PublicationItem";
 
 const Publications = (): JSX.Element => {
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
+    <div className="w-full py-8">
       <h1 className="text-3xl font-bold mb-6 text-gray-900 dark:text-white">
         Publications
       </h1>
-      <div className="space-y-3">
+      <div className="divide-y divide-terracotta/60 dark:divide-terracotta-light/60 border-y border-terracotta/60 dark:border-terracotta-light/60">
         {[...data]
+          // Lower id = newer
           .sort(
             (a: { id?: number }, b: { id?: number }) =>
               (a.id ?? 0) - (b.id ?? 0)
           )
-          .map((publication: any) => {
-            const links = Array.isArray(publication.links)
-              ? publication.links
-              : [];
-
-            return (
-              <div
-                key={publication.title}
-                className="px-4 py-2 rounded-md hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors duration-200"
-              >
-                <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-start sm:gap-6">
-                  <div className="flex-1 space-y-2">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                      {publication.title}
-                    </h3>
-                    <p className="text-gray-700 dark:text-gray-300">
-                      {publication.author}
-                    </p>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 italic">
-                      {publication.conference}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:min-w-[160px] sm:flex-col sm:items-end sm:gap-2">
-                    {links.map((linkItem: any, idx: number) =>
-                      typeof linkItem.name === "string" &&
-                      linkItem.name.toLowerCase() === "status" ? (
-                        <span
-                          key={idx}
-                          className="text-sm text-gray-600 dark:text-gray-400"
-                        >
-                          {linkItem.url}
-                        </span>
-                      ) : (
-                        <a
-                          key={idx}
-                          href={linkItem.url}
-                          className="text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-300 inline-flex items-center gap-1 text-sm"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {linkItem.name}
-                        </a>
-                      )
-                    )}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+          .map((publication, index) => (
+            <PublicationItem
+              publication={publication}
+              index={index}
+              key={publication.title}
+            />
+          ))}
       </div>
       <div className="mt-8">
         <Link

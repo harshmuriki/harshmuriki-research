@@ -11,7 +11,7 @@ const About = (): JSX.Element => {
         <div className="mr-8 hidden md:block rounded-md">
           <ProfileImage></ProfileImage>
         </div>
-        <div className="flex flex-col max-w-xl w-full justify-evenly">
+        <div className="flex flex-col flex-1 min-w-0 justify-evenly">
           <h1 className="text-4xl font-bold pb-8 md:pb-0">
             {personalInfo.name}
           </h1>

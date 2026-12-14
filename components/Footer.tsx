@@ -12,7 +12,7 @@ const Footer = (): JSX.Element => {
 
     return (
         <footer>
-            <div className="mb-9 pb-0 pl-6 max-w-4xl flex items-center justify-between text-sm opacity-60 m-auto pt-20 pr-5">
+            <div className="mb-9 pb-0 px-5 md:px-10 max-w-site w-full flex items-center justify-between text-sm opacity-60 m-auto pt-20">
                 <p> &copy; {new Date().getFullYear()}. {personalInfo.copyright}</p>
                 <SupportingBox></SupportingBox>
             </div>

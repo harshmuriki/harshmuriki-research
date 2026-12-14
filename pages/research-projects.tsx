@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const ResearchProjects = (): JSX.Element => {
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
+    <div className="w-full py-8">
       <h1 className="text-3xl font-bold mb-8 text-gray-900 dark:text-white">Research Projects</h1>
       <div className="space-y-8">
         {data.map((project) => (
