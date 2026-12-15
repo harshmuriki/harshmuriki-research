@@ -6,7 +6,7 @@ const PublicationList = (): JSX.Element => {
   return (
     <section className="grid w-full" id="publications">
       <h2 className="text-xl font-bold mt-12 mb-4 text-terracotta dark:text-terracotta-light">Publications</h2>
-      <div className="divide-y divide-terracotta/60 dark:divide-terracotta-light/60 border-y border-terracotta/60 dark:border-terracotta-light/60">
+      <div className="divide-y divide-terracotta/60 dark:divide-terracotta-light/60">
         {[...data]
           // Lower id = newer, matching the full Publications page
           .sort(

@@ -23,8 +23,8 @@ const Box = ({href, label, onClick, children}: BoxProps) => (
 
 const SupportingBox = (): JSX.Element => {
     return (
-        <div className="flex justify-between w-44 dark:invert">
-            <div className="flex justify-between w-44">
+        <div className="flex items-center gap-5 dark:invert">
+            <div className="flex items-center gap-5">
                 <Box href="https://drive.google.com/file/d/1_lYyktgnelDt2zxKmBfj4Zpd65rFBcP7/view?usp=sharing" label="Resume">
                     <IconImage path='/images/cv-file-interface-symbol-svgrepo-com.svg' name="CV"/>
                 </Box>

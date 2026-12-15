@@ -8,7 +8,7 @@ const Publications = (): JSX.Element => {
       <h1 className="text-3xl font-bold mb-6 text-gray-900 dark:text-white">
         Publications
       </h1>
-      <div className="divide-y divide-terracotta/60 dark:divide-terracotta-light/60 border-y border-terracotta/60 dark:border-terracotta-light/60">
+      <div className="divide-y divide-terracotta/60 dark:divide-terracotta-light/60">
         {[...data]
           // Lower id = newer
           .sort(

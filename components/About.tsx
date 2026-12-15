@@ -2,14 +2,16 @@ import Image from "next/image";
 
 import ExtLink from "./ExtLink";
 import ProfileImage from "./ProfileImage";
+import SupportingBox from "./SupportingBox";
 import personalInfo from "./data/personalInfo.json";
 
 const About = (): JSX.Element => {
   return (
     <section className="grid gap-12" id="about">
       <div className="flex justify-between">
-        <div className="mr-8 hidden md:block rounded-md">
+        <div className="mr-8 hidden md:flex flex-col items-center gap-5 rounded-md">
           <ProfileImage></ProfileImage>
+          <SupportingBox/>
         </div>
         <div className="flex flex-col flex-1 min-w-0 justify-evenly">
           <h1 className="text-4xl font-bold pb-8 md:pb-0">
@@ -43,6 +45,10 @@ const About = (): JSX.Element => {
           <p className="text-sm text-gray-700 dark:text-gray-300">
             Research Interest: {personalInfo.about.interest}
           </p>
+          {/* On phones the photo is hidden, so the icons go under the bio instead */}
+          <div className="md:hidden pt-4">
+            <SupportingBox/>
+          </div>
           {/* <p className="text-sm text-gray-400">
             Under construction......
             <br />
