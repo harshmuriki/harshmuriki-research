@@ -8,6 +8,7 @@ import personalInfo from '../components/data/personalInfo.json';
 import GoogleTag from '../components/GoogleTag';
 
 import { Analytics } from "@vercel/analytics/react";
+import {isTrackedUrl} from '../utils/analyticsHost';
 
 import 'tailwindcss/tailwind.css';
 import '../styles/theme-transition.css';
@@ -49,7 +50,8 @@ const App = ({Component, pageProps}: Readonly<AppProps>): JSX.Element => {
 					<Component {...pageProps}/>
 				</main>
 			</Layout>
-			<Analytics />
+			{/* Drop events from localhost, preview deploys and subdomains */}
+			<Analytics beforeSend={event => (isTrackedUrl(event.url) ? event : null)}/>
 		</ThemeProvider>
 	);
 };

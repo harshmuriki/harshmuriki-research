@@ -1,6 +1,20 @@
+import {useEffect, useState} from 'react';
 import Script from 'next/script';
 
-const GoogleTag = (): JSX.Element => {
+import {isTrackedHost} from '../utils/analyticsHost';
+
+const GoogleTag = (): JSX.Element | null => {
+  // Only load GA on the main domain (checked in the browser, after mount).
+  const [enabled, setEnabled] = useState(false);
+
+  useEffect(() => {
+    setEnabled(isTrackedHost(window.location.hostname));
+  }, []);
+
+  if (!enabled) {
+    return null;
+  }
+
   return (
     <>
       <Script strategy="lazyOnload" src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS}`} />
