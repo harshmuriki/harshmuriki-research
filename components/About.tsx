@@ -42,7 +42,7 @@ const About = (): JSX.Element => {
               ✉️ {personalInfo.about.email}
             </a>
           </p>
-          <p className="text-sm text-gray-700 dark:text-gray-300">
+          <p className="text-base text-gray-700 dark:text-gray-300">
             Research Interest: {personalInfo.about.interest}
           </p>
           {/* On phones the photo is hidden, so the icons go under the bio instead */}
